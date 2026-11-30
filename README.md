@@ -17,6 +17,10 @@ parsed, and the result is added to the document.
 
 Metadata from included files is discarded.
 
+With a single local input file, relative paths are resolved from the
+directory containing that file. For standard input, a URL, or multiple
+input files, paths are relative to the current working directory.
+
 ### Shifting Headings
 
 The default is to include the subdocuments unchanged, but it can be convenient
@@ -64,13 +68,11 @@ specified via the `format` attribute. Only plain-text formats are accepted.
 
 ### Recursive transclusion
 
-Included files can in turn include other files. Note that all filenames must be
-relative to the directory from which they are included. I.e., if a file `a/b.md`
-is included in the main document, and another file `a/b/c.md` should be included
-from `a/b.md`, then the relative path from `a/b.md` must be used, in this case
-`b/c.md`. The full relative path will be automatically generated in the final
-document. The same goes for image paths, link paths and codeblock file paths
-using the `include-code-files` filter.
+Included files can in turn include other files. Relative paths are
+resolved from the directory of the file containing the include block.
+For example, to include `a/b/c.md` from `a/b.md`, use `b/c.md`. The
+filter also adjusts relative image paths, link paths and codeblock file
+paths for use with the `include-code-files` filter.
 
 ## Example
 
